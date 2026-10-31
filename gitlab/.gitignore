@@ -1,0 +1,15 @@
+# Datos sensibles
+.env
+*.pem
+*.key
+*.crt
+
+# macOS
+.DS_Store
+._*
+
+# Backups locales de GitLab
+backups/
+
+# Logs
+*.log
