@@ -2,10 +2,10 @@
 
 # 🚀 Capacitación y Laboratorios Prácticos — Azure DevOps (ADO)
 
-[![Azure DevOps](https://img.shields.io/badge/Azure_DevOps-0078D7?style=for-the-badge&logo=azure-devops&logoColor=white)](./Sesion1/README.md)
-[![Azure Boards](https://img.shields.io/badge/Azure_Boards-0078D7?style=for-the-badge&logo=microsoft-azure&logoColor=white)](./Sesion1/Laboratorios/Lab2_Gestion_Agil_Azure_Boards.md)
-[![GitLab CE Integration](https://img.shields.io/badge/GitLab_CE_+_ADO_Pipelines-FC6D26?style=for-the-badge&logo=gitlab&logoColor=white)](./gitlab/README.md)
-[![Instructor](https://img.shields.io/badge/Instructor-Edwin_Bermúdez-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/edwin-bermudez-cuervo)
+[![Azure DevOps](./assets/badge-ado.svg)](./Sesion1/README.md)
+[![Azure Boards](./assets/badge-boards.svg)](./Sesion1/Laboratorios/Lab2_Gestion_Agil_Azure_Boards.md)
+[![GitLab CE Integration](./assets/badge-gitlab.svg)](./gitlab/README.md)
+[![Instructor](./assets/badge-instructor.svg)](https://www.linkedin.com/in/edwin-bermudez-cuervo)
 
 **Repositorio oficial de capacitación empresarial, laboratorios guiados y pruebas de concepto (PoC) sobre arquitectura, gobernanza, gestión ágil (Azure Boards) e integración híbrida de CI/CD con Azure DevOps y GitLab.**
 
@@ -52,9 +52,14 @@ ado/
 
 ```mermaid
 flowchart LR
-    Dev["👩‍💻 Desarrollador"] -- "git push (HTTP :8080 / SSH :2222)" --> GL["🦊 GitLab CE\n(Contenedor Local / On-Premise)"]
-    ADO["🚀 Azure DevOps\n(Azure Pipelines)"] -- "Checkout vía Service Connection\n(Other Git + PAT)" --> GL
+    Dev["👩‍💻 Desarrollador"] -- "git push (HTTP :8080 / SSH :2222)" --> GL["🦊 GitLab CE<br/>(Contenedor Local / On-Premise)"]
+    ADO["🚀 Azure DevOps<br/>(Azure Pipelines)"] -- "Checkout vía Service Connection<br/>(Other Git + PAT)" --> GL
     ADO -- "Ejecución CI/CD" --> Build["📦 Build, Test & Deploy"]
+
+    style Dev fill:#475569,color:#fff
+    style GL fill:#FC6D26,color:#fff
+    style ADO fill:#0078D7,color:#fff
+    style Build fill:#0f766e,color:#fff
 ```
 
 | Guía / Archivo | Descripción | Enlace Directo |
@@ -64,9 +69,26 @@ flowchart LR
 
 ---
 
+## 🛠️ Requisitos Previos & Checklist
+
+- **Sesión 1 (ADO):** Cuenta u organización en [Azure DevOps](https://dev.azure.com/) (plan gratuito) y navegador moderno.
+- **PoC GitLab CE:** Docker Engine / Docker Desktop, Docker Compose v2 y al menos **4 GB de RAM** libres para el contenedor.
+
+<details>
+<summary>✅ <strong>Checklist de Progreso del Taller</strong></summary>
+
+- [ ] **Lab 1:** Crear/validar Organización, Proyecto y módulos en Azure DevOps.
+- [ ] **Lab 2:** Configurar Sprints, Backlogs e importar `import-work-items.csv` en Azure Boards.
+- [ ] **Lab 3:** Aplicar grupos de seguridad, permisos de repositorio y *Branch Policies* en `main`.
+- [ ] **PoC GitLab CE:** Levantar `gitlab/docker-compose.yml`, generar PAT y conectar *Service Connection (`Other Git`)* en Azure Pipelines.
+
+</details>
+
+---
+
 ## 👨‍🏫 Autor
 
-Material diseñado y mantenido por **Edwin Bermúdez** — *Senior DevOps & SRE | Cloud Native Instructor*.
+Material diseñado y mantenido por **Edwin Bermúdez** — *DevOps & SRE · Kubernetes & Open Source | Cloud Native Instructor*.
 
 - 🔗 **LinkedIn:** [linkedin.com/in/edwin-bermudez-cuervo](https://www.linkedin.com/in/edwin-bermudez-cuervo)
 - 🐙 **GitHub:** [@edwinbermudez91](https://github.com/edwinbermudez91)

@@ -1,0 +1,49 @@
+name: 🔍 Validar YAML y Enlaces Markdown
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    name: Validar sintaxis YAML y enlaces Markdown
+    runs-on: ubuntu-latest
+    steps:
+      - name: 📥 Clonar repositorio
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: 🔍 Validar sintaxis YAML
+        run: |
+          ruby -ryaml -e '
+            Dir.glob("**/*.{yml,yaml}", File::FNM_DOTMATCH).reject { |f| f.start_with?(".git/") }.each do |f|
+              YAML.safe_load(File.read(f, encoding: "UTF-8"), aliases: true)
+              puts "✅ #{f}"
+            end
+          '
+
+      - name: 🔗 Validar enlaces internos en Markdown
+        run: |
+          python3 - <<'PYEOF'
+          import pathlib, re, sys
+          root = pathlib.Path(".")
+          broken = []
+          for md in sorted(root.rglob("*.md")):
+              txt = re.sub(r"```[\s\S]*?```", "", md.read_text(encoding="utf-8"))
+              for m in re.finditer(r"\[[^\]]*\]\(([^)]+)\)", txt):
+                  link = m.group(1).split("#")[0].strip()
+                  if not link or link.startswith(("http://", "https://", "mailto:", "#")):
+                      continue
+                  if not (md.parent / link).resolve().exists():
+                      broken.append(f"{md}: {link}")
+          if broken:
+              print("❌ Enlaces rotos:")
+              for b in broken:
+                  print("  -", b)
+              sys.exit(1)
+          print("✅ Todos los enlaces internos son válidos.")
+          PYEOF

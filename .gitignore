@@ -1,4 +1,43 @@
+# Sistemas Operativos
 .DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+Desktop.ini
+
+# Editores e IDEs
+.vscode/
+.idea/
+.history/
+*.code-workspace
+*.swp
+*.swo
+*~
+
+# Datos sensibles y secretos
 .env
-**/.DS_Store
-**/.env
+.env.*
+!.env.example
+*.env
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.pat
+*credentials*
+*secret*
+!gitlab/.env.example
+
+# Logs, temporales y volúmenes locales
+*.log
+*.tmp
+*.temp
+tmp/
+temp/
+logs/
+gitlab_config/
+gitlab_logs/
+gitlab_data/
+node_modules/
