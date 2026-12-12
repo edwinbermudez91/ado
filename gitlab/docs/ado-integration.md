@@ -2,29 +2,19 @@
 
 ## Descripción del flujo
 
-```
-Developer
-   │
-   │  git push
-   ▼
-┌──────────────┐
-│  GitLab CE   │  ← repositorio origen (fuente de verdad)
-│  (local/on-  │
-│   premise)   │
-└──────┬───────┘
-       │
-       │  1. ADO se conecta a GitLab vía External Git
-       │     (PAT de GitLab como credencial)
-       ▼
-┌─────────────────────────┐
-│    Azure DevOps          │
-│                          │
-│  ┌───────────────────┐   │
-│  │  Pipeline (YAML)  │   │
-│  │  trigger: push    │   │
-│  │  on GitLab repo   │   │
-│  └───────────────────┘   │
-└─────────────────────────┘
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Dev as 👩‍💻 Desarrollador
+    participant GL as 🦊 GitLab CE (Origen)
+    participant ADO as 🚀 Azure DevOps (Pipelines)
+
+    Dev->>GL: git push origin main
+    Note over GL: Código fuente guardado aquí (Fuente de Verdad)
+    Dev->>ADO: Ejecuta el Pipeline (o vía Webhook)
+    ADO->>GL: Checkout del código usando Service Connection (Other Git + PAT)
+    GL-->>ADO: Entrega archivos y azure-pipelines.yml
+    ADO->>ADO: Ejecuta Build, Test y Deploy
 ```
 
 ADO no clona el repo localmente de forma permanente; cada ejecución del
@@ -69,9 +59,11 @@ configuradas en el Service Connection.
    | Campo              | Valor                                              |
    |--------------------|---------------------------------------------------|
    | Connection name    | `gitlab-poc`                                      |
-   | Server URL         | `http://<IP-o-FQDN>:8080`                         |
+   | Git repository URL | `http://<IP-o-FQDN>:8080/root/poc-ado-gitlab.git` |
    | Username           | `root` (o usuario de servicio)                    |
    | Password/Token     | `<PAT generado en el paso anterior>`              |
+
+> **Importante:** la URL debe terminar en `.git` y apuntar a la IP pública, dominio o túnel (`ngrok`) alcanzable desde Azure DevOps (no uses `localhost`, porque los agentes de Microsoft en la nube no pueden llegar a tu `localhost`).
 
 4. Marcar **Grant access permission to all pipelines** solo para la PoC.
 5. Hacer clic en **Verify and save**.
@@ -149,8 +141,8 @@ steps:
    git add . && git commit -m "feat: initial commit"
    git push origin main
    ```
-2. En ADO, el pipeline debería dispararse automáticamente (si se configuró
-   trigger) o ejecutarse manualmente desde **Pipelines → Run pipeline**.
+2. En ADO, ejecuta el pipeline manualmente desde **Pipelines → Run pipeline**.
+   > **Nota para principiantes:** las conexiones de tipo **Other Git** no disparan pipelines automáticamente con cada `git push` sin configurar un *Webhook* externo en GitLab; por eso en esta PoC se lanza con **Run pipeline** (o programándolo con `schedules`).
 3. Revisar los logs del pipeline para confirmar que el checkout fue exitoso.
 
 ---

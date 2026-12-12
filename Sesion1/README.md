@@ -30,15 +30,30 @@ Esta sesión de 4 horas proporciona una introducción exhaustiva a **Azure DevOp
 Azure DevOps es una plataforma DevOps SaaS aprovisionada por Microsoft, aunque también existe en su versión local (Azure DevOps Server). En esta capacitación nos enfocamos en **Azure DevOps Services** (SaaS). 
 
 ```mermaid
-graph TD
-    A["Azure DevOps Services - SaaS"] --> B["Azure Organizations"]
-    B --> C["Proyecto 1"]
-    B --> D["Proyecto 2"]
-    C --> E["Azure Boards - Planificación"]
-    C --> F["Azure Repos - Repositorios Git/TFVC"]
-    C --> G["Azure Pipelines - CI/CD"]
-    C --> H["Azure Test Plans - Pruebas"]
-    C --> I["Azure Artifacts - Feeds Privados"]
+flowchart TD
+    A["☁️ Azure DevOps Services (SaaS)"] --> B["🏢 Organización<br/>(Identidad, Usuarios y Facturación)"]
+    B --> C["📁 Proyecto 1 (Privado)"]
+    B --> D["📁 Proyecto 2 (Privado)"]
+
+    subgraph Modulos["Módulos dentro de cada Proyecto"]
+      E["📋 Azure Boards<br/>Planificación Ágil"]
+      F["🐙 Azure Repos<br/>Código Git"]
+      G["🚀 Azure Pipelines<br/>CI/CD Automatizado"]
+      H["🧪 Azure Test Plans<br/>Pruebas QA"]
+      I["📦 Azure Artifacts<br/>Paquetes Privados"]
+    end
+
+    C --> Modulos
+
+    style A fill:#0078D7,color:#fff
+    style B fill:#1e293b,color:#fff
+    style C fill:#0f766e,color:#fff
+    style D fill:#334155,color:#fff
+    style E fill:#2563eb,color:#fff
+    style F fill:#ea580c,color:#fff
+    style G fill:#7c3aed,color:#fff
+    style H fill:#059669,color:#fff
+    style I fill:#d97706,color:#fff
 ```
 
 #### 2. Revisión de Licenciamiento y Acceso

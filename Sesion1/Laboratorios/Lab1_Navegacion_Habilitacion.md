@@ -46,18 +46,17 @@ Una vez aprovisionada la organización, se le redirigirá automáticamente a la 
 ### Paso 3: Exploración de Configuración a Nivel de Organización vs Proyecto
 Es fundamental comprender el alcance de los dos paneles de configuración principales:
 
-```
-               ┌──────────────────────────────────────────────────┐
-               │              Organization Settings               │
-               │ (Usuarios globales, Facturación, Conectividad AD)│
-               └────────────────────────┬─────────────────────────┘
-                                        │
-                         ┌──────────────┴──────────────┐
-                         ▼                             ▼
-           ┌──────────────────────────┐   ┌──────────────────────────┐
-           │     Project Settings     │   │     Project Settings     │
-           │  (Equipos, Service Conn) │   │ (Permisos, Repos, Boards)│
-           └──────────────────────────┘   └──────────────────────────┘
+> [!TIP]
+> **Analogía para iniciar:** piensa en la **Organización** como el *edificio de toda tu empresa* (donde controlas quién entra, la facturación y las reglas globales) y en cada **Proyecto** como una *oficina independiente* dentro del edificio (donde cada equipo define sus tableros, repositorios y permisos locales).
+
+```mermaid
+flowchart TD
+    ORG["🏢 Organization Settings (Global)<br/>Usuarios, Facturación, Microsoft Entra ID, Agent Pools"] --> P1["📁 Project Settings — Proyecto A<br/>Equipos, Permisos locales, Service Connections"]
+    ORG --> P2["📁 Project Settings — Proyecto B<br/>Boards, Repos, Branch Policies, Pipelines"]
+
+    style ORG fill:#0078D7,color:#fff
+    style P1 fill:#0f766e,color:#fff
+    style P2 fill:#1e293b,color:#fff
 ```
 
 #### 1. Explorar Organization Settings (Configuración Global)

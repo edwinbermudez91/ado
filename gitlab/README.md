@@ -6,15 +6,16 @@ Demostrar cómo Azure DevOps puede consumir un repositorio alojado en GitLab
 auto-hospedado (on-premise / local), usando GitLab como fuente de verdad del
 código y ADO como plataforma de CI/CD.
 
-```
-┌─────────────────┐        mirror / checkout        ┌──────────────────────┐
-│   GitLab CE     │  ──────────────────────────────► │   Azure DevOps       │
-│  (contenedor)   │                                  │  Pipeline / Repos    │
-└─────────────────┘                                  └──────────────────────┘
-       ▲
-  push / commit
-       │
-  Desarrollador
+```mermaid
+flowchart LR
+    DEV["👩‍💻 Desarrollador"] -->|"1. git push"| GL["🦊 GitLab CE<br/>(Contenedor Docker Local)"]
+    ADO["🚀 Azure DevOps<br/>(Azure Pipelines)"] -->|"2. Checkout vía PAT"| GL
+    ADO -->|"3. Ejecuta Build & Test"| CI["📦 Artefacto / Despliegue"]
+
+    style DEV fill:#475569,color:#fff
+    style GL fill:#FC6D26,color:#fff
+    style ADO fill:#0078D7,color:#fff
+    style CI fill:#0f766e,color:#fff
 ```
 
 ---
@@ -53,6 +54,8 @@ cd ado/gitlab
 ```
 
 ### 2. Configurar variables de entorno
+
+> **¿Para qué sirve `.env`?** Guarda la configuración local (puertos y URL) sin modificar `docker-compose.yml`. Si el puerto `8080` ya está ocupado en tu equipo, cambia `GITLAB_HTTP_PORT=8080` por otro libre (ej. `8081`) en `.env`.
 
 ```bash
 cp .env.example .env

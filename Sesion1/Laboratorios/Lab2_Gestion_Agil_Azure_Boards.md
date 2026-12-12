@@ -35,22 +35,18 @@ Para simular un entorno ágil completo y apegado a la realidad del cliente, impo
 ### Paso 2: Entendiendo los Elementos de Trabajo (Work Items) y Buenas Prácticas
 Vaya a **Boards > Work Items** en el menú izquierdo de `Proyecto-Piloto` y abra algunas de las tarjetas importadas. El backlog importado modela una estructura empresarial de 3 niveles de Épicas con sus derivados, siguiendo las mejores prácticas de ingeniería de requerimientos:
 
-```
-┌────────────────────────────────────────────────────────┐
-│                        Epic                            │  Iniciativa de Negocio (Gran Escala)
-└───────────┬────────────────────────────────────────────┘
-            ▼
-┌────────────────────────────────────────────────────────┐
-│                      Feature                           │  Funcionalidad Entregable del Sistema
-└───────────┬────────────────────────────────────────────┘
-            ▼
-┌────────────────────────────────────────────────────────┐
-│                     User Story                         │  Requisito de Usuario (Valor de Negocio)
-└───────────┬────────────────────────────────────────────┘
-            ▼
-┌────────────────────────────────────────────────────────┐
-│               Task (Tarea) / Bug (Error)               │  Actividades Técnicas / Correcciones
-└────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    E["🏔️ Epic (Épica)<br/>Iniciativa grande de negocio<br/>Ej: Migración a Nube Híbrida"] --> F["🧩 Feature (Característica)<br/>Funcionalidad entregable<br/>Ej: Agentes Auto-Hospedados"]
+    F --> US["📝 User Story (Historia de Usuario)<br/>Valor concreto para el usuario<br/>Ej: Registrar GitLab Runner"]
+    US --> T["🔧 Task (Tarea técnica)<br/>Paso operativo para construirlo"]
+    US --> B["🐛 Bug (Error)<br/>Fallo detectado que debe corregirse"]
+
+    style E fill:#d97706,color:#fff
+    style F fill:#7c3aed,color:#fff
+    style US fill:#0078D7,color:#fff
+    style T fill:#0f766e,color:#fff
+    style B fill:#dc2626,color:#fff
 ```
 
 #### Estructura del Backlog Importado:
@@ -141,6 +137,11 @@ Estándares de seguridad para despliegues a entornos productivos y control de ac
 
 ### Paso 3: Parametrización y Configuración del Tablero Kanban
 Vaya a **Boards > Boards** para ver el flujo Kanban visual de las Historias de Usuario.
+
+> [!NOTE]
+> **Conceptos clave si es tu primera vez con Kanban:**
+> - **Límite WIP (*Work In Progress*):** número máximo de tarjetas permitidas en una columna al mismo tiempo (evita acumular trabajo a medio terminar).
+> - **Swimlane (carril):** fila horizontal para separar visualmente tareas urgentes del flujo normal.
 
 #### 1. Personalizar Columnas y Límites WIP (Work in Progress)
 1.  Haga clic en el icono de engranaje ⚙️ (Configuración del Tablero) en la esquina superior derecha.
